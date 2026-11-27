@@ -91,15 +91,18 @@ void HAL_MspInit(void)
 /* USER CODE BEGIN 2 */
 
 /**
-  * @brief TIM PWM 的底层初始化：开时钟 + 把 PA0 配成复用推挽
+  * @brief TIM2 的底层初始化：开时钟 + 把 PA0 配成复用推挽
   *
   * 注意这里两件事缺一不可：
   *   1) __HAL_RCC_TIM2_CLK_ENABLE()  —— 忘了它，代码能编译能下载，
   *      但 TIM2 完全不计数，PA0 上永远没有波形，中断也永远不来；
   *   2) PA0 配成 GPIO_MODE_AF_PP —— 配成普通输出的话，定时器在内部数得很开心，
   *      波形却出不到引脚上。
+  *
+  * 本工程在 HAL_TIM_Base_Init() 之后才调用 HAL_TIM_PWM_Init()，
+  * 因此底层初始化必须挂在 HAL_TIM_Base_MspInit()，否则 PWM 的 MSP 会被跳过。
   */
-void HAL_TIM_PWM_MspInit(TIM_HandleTypeDef *htim)
+void HAL_TIM_Base_MspInit(TIM_HandleTypeDef *htim)
 {
   if (htim->Instance == TIM2)
   {

@@ -191,7 +191,7 @@ cmake --build build
 已验证的产物大小（`-Og` + `--gc-sections`）：
 
 ```
-FLASH:  18968 B / 64 KB  (28.9%)
+FLASH:  18972 B / 64 KB  (28.9%)
 RAM:     2224 B / 20 KB  (10.9%)
 ```
 
