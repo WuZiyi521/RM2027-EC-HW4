@@ -49,7 +49,11 @@
 
 ### 2.3 下载
 
-BOOT0 接 3.3V 下载，下载完成后接回 GND 并复位。SWD 用 PA13/PA14，**不能占用**。
+用 ST-Link 走 SWD 下载时，**BOOT0 保持接 GND**（默认状态）就行，不需要动跳线。
+
+如果手边没有 ST-Link，只能用串口 ISP 下载，那才需要把 **BOOT0 接 3.3V → 复位 → 烧录 → 接回 GND → 再复位**。
+
+SWD 用 PA13/PA14，**不能占用**（就是那颗 4 针的下载口：3.3V / SWDIO / SWCLK / GND）。
 
 ---
 
@@ -184,10 +188,10 @@ cmake --build build
 
 烧录：CLion 里点运行（背后是 OpenOCD + ST-Link）。
 
-已验证的产物大小：
+已验证的产物大小（`-Og` + `--gc-sections`）：
 
 ```
-FLASH:  43224 B / 64 KB  (65.9%)
+FLASH:  18968 B / 64 KB  (28.9%)
 RAM:     2224 B / 20 KB  (10.9%)
 ```
 
